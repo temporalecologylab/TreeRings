@@ -141,7 +141,7 @@ The Raspberry Pi HQ Camera is now ready to be connected to the Jetson.
 \end{enumerate}
 
 \begin{lstlisting}[style=terminal]
-gst-launch-1.0 nvarguscamerasrc ! 'video/x-raw(memory:NVMM),width=1280,height=720,framerate=30/1,format=NV12' ! nvvidconv ! 'video/x-raw,format=I420' ! queue ! xvimagesink -e
+gst-launch-1.0 nvarguscamerasrc ! 'video/x-raw(memory:NVMM),width=3840,height=2160,framerate=30/1,format=NV12' ! nvvidconv ! 'video/x-raw,format=I420' ! queue ! xvimagesink -e
 \end{lstlisting}
 
 % ==================================================
