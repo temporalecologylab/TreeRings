@@ -220,11 +220,11 @@ This will display a list of currently active Docker containers. Confirm that the
 We based our design on the OpenBuilds ecosystem, relying on their motion kits and motor controller. You must follow their instructions for the initial assembly steps. They are detailed below.
 
 \begin{enumerate}
-    \item Assemble the ACRO by following the assembly video made by \citet{openbuilds2019acro}.
+    \item Assemble the ACRO by following the assembly video made by OpenBuilds \citep{openbuilds2019acro}.
 
-    \item Assemble the linear actuator by following the assembly video made by \citet{openbuilds2018actuator}. The linear actuator will eventually need to be attached to the X and Y planes, as described in later steps.
+    \item Assemble the linear actuator by following the assembly video made by OpenBuilds \citep{openbuilds2018actuator}. The linear actuator will eventually need to be attached to the X and Y planes, as described in later steps.
 
-    \item Follow the electrical assembly instruction video made by \citet{openbuilds2019electronics}).
+    \item Follow the electrical assembly instruction video made by OpenBuilds \citep{openbuilds2019electronics}.
 \end{enumerate}
 
 After following these detailed videos, you will have a complete motion system connected to the BlackBox. The controller is ready to receive G-code commands to guide its motion. Testing motion is described in Section \ref{sec:testing-motion}.
@@ -235,7 +235,7 @@ The ACRO needs the linear actuator to be attached with custom adapters to includ
 
 \subsection{Alternative Motion Kit Suggestions}
 
-Motion kits are subject to market availability. There are many kits available, and the most suitable options are sold as CNC router kits. These kits can be readily adapted to hold a camera and Jetson Orin Nano as they have mounting points to securely hold a router. So long as the motor controller has GRBL firmware, it will be compatible with the commands that TIM uses to control the motion. Assembly instructions vary by kit. Adapters must be designed and 3D printed to fit any kit other than the OpenBuilds ACRO. Please write a GitHub Issue if you don't know where to start in order to design a 3D-printed bracket for your machine kit.
+Motion kits are subject to market availability. There are many kits available, and the most suitable options are sold as CNC router kits. These kits can be readily adapted to hold a camera and Jetson Orin Nano as they have mounting points to securely hold a router. So long as the motor controller has GRBL firmware, it will be compatible with the commands that TIM uses to control the motion. Assembly instructions vary by kit. Adapters must be designed and 3D printed to fit any kit other than the OpenBuilds ACRO. Please create a GitHub Issue if you don't know where to start in order to design a 3D-printed bracket for your machine kit.
 
 \begin{table}[htbp]
 \centering
