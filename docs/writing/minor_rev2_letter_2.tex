@@ -43,7 +43,7 @@ We apologize for not verifying complete anonymity. We have removed the mentioned
 
 We thank the editor for highlighting that multiple DPI values have been presented across the submission. We have added clarification between \lr{variable_dpi_1} and \lr{variable_dpi_2} to address this directly in the manuscript. \\
 
-In the manuscript, we use the phrasing of 'at least 21,000 DPI' for two reasons. Firstly, we clarify the zoom ring on the lens is not suitable for precise rotations to make single unit changes of DPI, and therefore achieving the exact same DPI after rotating the zoom ring. We do not want to claim a specific value is this may be misleading. Secondly, we found the ideal zoom setting to be near the middle of its rotational range. There is still potential to zoom the lens further, resulting in DPI's greater than 21,000, but result in longer scanning times and larger file sizes. In our analyses, have used 30\% downscaled versions of the full resolution scans so we did not how more zoom affects the scans. \\
+In the manuscript, we use the phrasing of 'at least 21,000 DPI' for two reasons. Firstly, we clarify the zoom ring on the lens is not suitable for precise rotations to make single unit changes of DPI, and therefore achieving the exact same DPI after rotating the zoom ring. We do not want to claim a specific value is this may be misleading. Secondly, we found the ideal zoom setting to be near the middle of its range. There is still potential to zoom the lens further, resulting in DPI's greater than 21,000, but result in longer scanning times and larger file sizes. In our analyses, have used 30\% downscaled versions of the full resolution scans so we did not how more zoom affects the scans. \\
 
 \emph{Also, as I understand it, the capture pipeline applies in-camera edge enhancement and a contrast adjustment and records 3840 x 2160 pixels, not the 12 MP stated.} \\
 
@@ -53,7 +53,7 @@ We thank the editor for identifying this contradiction. We have clarified that t
 
 \emph{The Figure S1 caption with about four pixels between graduations also differs with Table S5 implying about eight.} \\
 
-We thank the editor for noticing this discrepancy. We have updated the Figure S1 caption to note that there are four pixels between the edges of the tick marks. The distance between the centerpoint of two graduations is approximately eight pixels which includes the graduation's thickness. \\
+We thank the editor for noticing this discrepancy in Figure S1. We have removed the statement regarding pixels between graduations as this is not a sufficient measurement of optical resolution \\
 
 \emph{The step size is computed from the field-of-view entries in the GUI (5.0 x 3.0 mm by default), whereas the frame covers about 4.6 x 2.6 mm. The real overlap is therefore lower than the percentage entered. Is the 33 to 50\% reported in the paper nominal or measured?} \\
 
@@ -63,7 +63,7 @@ We appreciate the clarifying question regarding image overlap. The field-of-view
 
 We apologize for this. In gathering data for this figure, we pulled all cores and cookies run in the lab, aggregating across various MSc and PhD student projects that are still in the middle of data collection and processing. As such, some of the core metadata we received was erroneous and we filtered it out to the maximum sample length we could verify in the lab, 300 mm. After further investigating the metadata, it was apparent that certain versions of the code used different methods to calculate the sample length value. Instead of using the data directly on the metadata, we have calculated sample length by converting the final stitched image's pixel dimensions and the DPI value to derive sample length. We have also updated the code to be consistent with this method. \\
 
-A new scatter plot figure has been made to show the full range of sample lengths, and colored the datapoints by their percentage overlap. \\
+Figure \ref{fig:digitization_time} now has updated scatter plots to show the full range of sample lengths with datapoints colored by their percentage overlap. \\
 
 \emph{To help us reproduce the results and future users, it would also be good to include a small set of raw frames with the expected stitched output, so that the stitching step can be run without the hardware.} \\
 
@@ -90,7 +90,11 @@ We apologize for conflating pixel sampling with effective optical resolution. We
 
 \emph{2.      Figure 1 has been substantially improved and now provides a useful full-system skeleton view. Table S1 and the repository README also add helpful information about the components and assembly process. However, Figure S2 remains a high-level block diagram rather than a detailed electronic or wiring diagram. The submitted materials still do not provide sufficiently detailed, self-contained instructions for assembling and connecting the tested implementation.} \\
 
+For the complete installation workflow we now provide: a detailed wiring diagram (tim\_wiring.pdf), a build guide (build\_guide.pdf), and operation manual (operation\_manual.pdf). We expect users will generally need to adapt certain aspects based on availability at the time and in the country they build TIM, thus we have also added examples of possible alternative kits, which will each have their own exact installation instructions. To date, one lab in a different continent has built TIM based on our provided workflow, thus we believe we have provided all details to replicate TIM in other labs. \\
+
 \emph{3.      The revision provides some additional information about the ring LED light and its mounting. However, the requested manufacturer information, including the manufacturer’s name, city and country, has not been provided consistently for the named equipment. Please add this information in accordance with journal style.} \\
+
+We have added the manufacturer's name, city and country to the bill of materials (Table \ref{tab:bom}). \\
 
 \emph{4.      Figure 6 has been revised to include additional cookie observations, with the area in the figure extending to approximately 11,000 mm². However, the only accompanying cookie CSV contains seven observations and has a maximum area of 1,600 mm². The associated script and PNG reproduce an older, smaller-range figure rather than Figure 6b. Please provide the exact dataset of the revised Figure 6.} \\
 
@@ -106,8 +110,10 @@ We apologize for not including the conditional BigTIFF file saving on the previo
 
 \emph{7.      The inclusion of the anonymized code resolves the previous problem that the software could not be evaluated during review. However, the reproducibility package remains incomplete. It should include an explicit software licence, basic tests, a minimal example dataset, a complete installation workflow and all documentation referenced by the README. A small end-to-end example with the expected output would substantially improve the usability and verifiability of the repository.} \\
 
+We have added an explicit software license, added a testable stitching example without the need of the TIM hardware (./code/no\_hardware\_stitching\_example/), and a written build guide detailing the assembly process. \\
+
 \emph{8.      The addition of Table S5 is a valuable improvement. The results indicate that scale is preserved over distances of approximately 101 mm, with errors below approximately 0.5\%. This provides useful support for the dimensional accuracy of the stitched mosaics. For clarity, however, the results should be reported directly as physical reference length versus digitally estimated length, together with the absolute error and relative error for each sample. This presentation would allow readers to evaluate measurement accuracy more readily than reporting only the corresponding DPI values.} \\
 
-We appreciate the suggestions to provide a more clear comparison between the physical and digitally estimated distances. We have updated the table to show the reference length, digitally estimated length, absolute error and relative error for each sample. \\  
+We appreciate the suggestions to provide a more clear comparison between the physical and digitally estimated distances. We have updated Table S5 to show the physically measured length, digitally estimated length, absolute error and relative error for each sample. \\  
 
 \end{document}
