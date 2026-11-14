@@ -1,0 +1,254 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage[top=1.00in, bottom=1.0in, left=1in, right=1in]{geometry}
+\usepackage{enumitem}
+\usepackage{float}
+
+% List labels: 1. / a. / i. / A.
+\setenumerate[1]{label=\arabic*.}
+\setenumerate[2]{label=\alph*.}
+\setenumerate[3]{label=\roman*.}
+\setenumerate[4]{label=\Alph*.}
+
+\usepackage{hyperref} % keep last; makes the table of contents and figure references clickable
+\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue}
+
+\title{Operation Manual}
+
+\begin{document}
+\maketitle
+
+\tableofcontents
+\newpage
+
+% ==================================================
+\section{Device Setup}
+
+\begin{enumerate}
+    \item Turn on the Jetson by plugging the power port in. See Figure \ref{fig:jetson1}.
+    \item Turn on the motor controller with the switch. See Figure \ref{fig:controller3}.
+    \item Turn on the power supply with the switch. See Figure \ref{fig:power1}.
+    \item Ensure everything is plugged in correctly.
+        \begin{enumerate}
+            \item Ring light is powered on
+            \item Jetson is connected to motor controller with a USB-B to USB-A cable
+            \item Jetson is plugged into the monitor with DisplayPort to HDMI converter
+            \item Power supply is plugged into the wall and also into the motor controller
+            \item Motor controller is connected to X, Y, and Z motors
+            \item Motor controller is connected to X, Y, and Z limit switches
+        \end{enumerate}
+    \item Log into the Jetson
+        \begin{enumerate}
+            \item Username: \_\_\_\_\_\_\_\_\_
+            \item Password: \_\_\_\_\_\_\_\_\_
+        \end{enumerate}
+    \item Launch the GUI
+        \begin{enumerate}
+            \item Open Terminal. See Figure \ref{fig:terminal1}
+            \item Change the terminal directory to point to the local GitHub repository clone, start the Docker container, and GUI script.
+                \begin{enumerate}
+                    \item cd \~{}/ANON\_REPO/code
+                    \item ./launch.sh
+                    \item python gui.py
+                \end{enumerate}
+        \end{enumerate}
+    \item Use the GUI to connect to establish a connection between the Jetson and the motor controller. See Figure \ref{fig:gui1}
+        \begin{enumerate}
+            \item Press the physical 'Reset' button on the motor controller. See Figure \ref{fig:controller3}
+            \item Click the 'Serial Connect' button on the GUI and wait until the GUI is responsive again. See Figure \ref{fig:gui1}
+        \end{enumerate}
+    \item Set Home
+        \begin{enumerate}
+            \item Confirm that there are no obstructions in the machine that will cause a collision
+            \item Click the 'Set Home' button on the GUI. This will move the machine towards the limit switches until they are triggered. See Figure \ref{fig:gui1}
+            \item Test that the connection has been made by clicking the arrows to manually jog the machine. See Figure \ref{fig:gui1}
+            \item If the machine doesn't move, exit the terminal, reset the controller, and try to connect and home again.
+        \end{enumerate}
+\end{enumerate}
+% ==================================================
+\section{Manual Jogging of TIM}
+\begin{enumerate}
+    \item Jogging is possible by setting a specific jog distance and clicking on the arrow keys in the GUI.
+    \item Instead of clicking on arrow keys, you can use the keyboard keybindings (W: +Y, A: -X, S: -Y, D: +X, Q: +Z, Z: -Z, f: fine/coarse toggle) to move the camera. You can hold a single key and the camera will move in that direction until you release the key. Use the fine mode to make sub millimeter changes and the coarse setting to jog far distances quickly.  
+\end{enumerate}
+ 
+% ==================================================
+\section{Calculate and Set DPI}
+\begin{enumerate}
+    \item Place the slide micrometer on the working plane of TIM.
+    \item Jog the camera to the slide micrometer.
+    \item Focus the camera on the micrometer's graduations by adjusting the Z position. 
+    \item Click the 'Capture Single Image' button on the GUI. 
+    \item Use a file editor to change the path to the saved image in .code/measure\_dpi/measure\_dpi.py, distance of control points you will be annotating, and set RESIZE\_PERCENTAGE to 1.0.
+    \item Run the measure\_dpi.py script.
+    \item Zoom using Matplotlib's zoom function to pick the specific pixel of your first control point. Left click the center of the first control point (0 mm graduation).
+    \item Right click to confirm.
+    \item Click the Home icon on Matplotlib's window.
+    \item Zoom to the second control point and left click on the center of the control point (1.0 mm graduation).
+    \item Right click to confirm.
+    \item The terminal will write print the measured DPI.
+    \item Edit the MAX\_DPI attribute of the .code/config.json file to be the DPI output by the measurement script. 
+    \item Repeat this whenever you change the zoom of the camera lens. It is best practice to take an image of the slide micrometer every time you do a new batch and to keep it with the scanned files. This will allow you to repeat the DPI calculation in the future.  
+\end{enumerate}
+
+
+% ==================================================
+\section{Sample Setup}
+
+% --------------------------------------------------
+\subsection{Sample Levelling}
+
+\begin{enumerate}
+    \item Ensure that the the top and bottom face of the cookies are relatively level.
+    \item Take note of the sample name, id, etc on to a piece of paper.
+    \item Place the cookie on sampling table.
+    \item Place the bullseye level on top of the sample. See Figure \ref{fig:level1}.
+    \item Rotate the sample until the bubble is biased towards the side of the levelling table with only one screw.
+    \item Loosen the lone screw until the bubble is centered on the bullseye. See Figure \ref{fig:level2}
+\end{enumerate}
+
+% --------------------------------------------------
+\subsection{Capturing Samples}
+
+\begin{enumerate}
+    \item Click the 'Fast' option in the jogging controls section of the GUI.
+    \item Use the keyboard keybindings position the camera above the sample.
+    \item Jog in the Z-axis to get the sample in focus.
+        \begin{enumerate}
+            \item To make toggle between coarse and fine Z-movement, press 'f'.
+            \item Keep an eye on the preview window and use the keyboard to make the camera focused on the sample.
+            \item The sample must be in focus when you add the sample to the queue.
+        \end{enumerate}
+    \item Fill in the 'Sample Height' and 'Sample Width' text boxes with an estimation of the size.
+    \item Click 'Test Sample Boundaries'.
+        \begin{enumerate}
+            \item The purpose of testing the boundaries is to show the user the border of the sample.
+            \item The button will take the location of when you click the button, and traverse around the border of the sample according to what you defined as the height and width.
+            \item You should watch to verify that all of the sample that you want is within the border.
+            \item If you do not see all of the cookie, adjust either the starting location of the sample with the jogging arrows, the 'Sample Height' text box, the 'Sample Width' text box, or a combination of the three.
+        \end{enumerate}
+\end{enumerate}
+
+% --------------------------------------------------
+\subsection{Adding a Sample to the Queue}
+
+\begin{enumerate}
+    \item Once the boundaries are looking inclusive of the entire sample, click 'Add Sample' to add the cookie sample.
+    \item Make sure that you unclick the 'Core Sample' radio button when adding the sample.
+    \item If you only want to do one cookie, now you can click 'Capture All Samples'. If not, continue to Multiple Samples.
+\end{enumerate}
+
+% --------------------------------------------------
+\subsection{Multiple Samples}
+
+\begin{enumerate}
+    \item Repeat the sample levelling process for each cookie. Then repeat the Capturing Samples process. When you are ready click 'Capture All Samples'
+\end{enumerate}
+
+% --------------------------------------------------
+\subsection{Capturing Cores}
+
+\begin{enumerate}
+    \item The process remains mainly the same for capturing cores and cookies.
+    \item Navigate to the sample and align the core samples to be parallel to the Y-axis.
+    \item Bring the sample into focus using a combination of coarse and fine Z-axis movement.
+    \item Move the camera along the length of the core while watching the camera feed to make sure the entire core is in the frame without moving in the X-direction.
+        \begin{enumerate}
+            \item Rotate the samples until they are inline with the Y-axis. Confirm by repeating the previous step.
+        \end{enumerate}
+    \item Click 'Add Sample' and make sure the 'Core Sample' box is selected. The 'Sample Height' and 'Sample Width' are ignored. This is a time saving feature for bulk adding cores. If you want to not use this feature, scan every core as a cookie and put a 'Sample Width' of 0 mm to only scan in the Y-axis.
+    \item Repeat the above to add multiple cores to the queue.
+    \item Click 'Capture All Samples' when you are ready to scan.
+\end{enumerate}
+
+% ==================================================
+\section{Potential Errors}
+
+\subsection{Visible Seams}
+
+\begin{enumerate}
+    \item Visible seams can occur if you don't use a high enough zoom on the lens. We found the best results begin around 2.5x zoom on the dial.
+    \item Visible seams can also occur if you have a ring light that flickers, use too dim of a light, or too bright of a light. Do a small scan as a test with your specific lighting and adjust until you get a scan with no seam lines.
+\end{enumerate}
+
+\subsection{Unresponsive GUI}
+
+\begin{enumerate}
+    \item Close the terminal. This will force everything to close and end the process that is causing the delay.
+\end{enumerate}
+
+% ==================================================
+\clearpage
+\section{Figures}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{../docs/content/jetson.jpg}
+    \caption{Jetson Orin Nano with all the ports connected.}
+    \label{fig:jetson1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{../docs/content/motor_controller.jpg}
+    \caption{Blackbox X32 Motor Controller from above.}
+    \label{fig:controller1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{../docs/content/motor_controller_connections.jpg}
+    \caption{Blackbox X32 Motor Controller fully connected ports.}
+    \label{fig:controller2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{../docs/content/motor_controller_buttons.jpg}
+    \caption{Blackbox X32 Motor Controller buttons.}
+    \label{fig:controller3}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{../docs/content/power_supply.jpg}
+    \caption{Power supply fully connected.}
+    \label{fig:power1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{../docs/content/sample_before_level.jpg}
+    \caption{Cookie with the bubble of the level pointed directly towards the side of the table with one screw.}
+    \label{fig:level1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{../docs/content/sample_levelled.jpg}
+    \caption{Cookie with the bubble of the level centered.}
+    \label{fig:level2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{../docs/diagrams/gui_screenshot.png}
+    \caption{Default GUI appearance after launching.}
+    \label{fig:gui1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{../docs/content/background.jpg}
+    \caption{Background after logging into the Jetson.}
+    \label{fig:background1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{../docs/content/terminal_commands.jpg}
+    \caption{Background after logging into the Jetson.}
+    \label{fig:terminal1}
+\end{figure}
+
+\end{document}
