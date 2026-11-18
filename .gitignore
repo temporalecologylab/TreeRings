@@ -15,6 +15,7 @@ code/focus_stacking_testing
 *.out
 *.DS_Store
 *DS_Store
+*.DS_Store
 
 # KiCad Generated Files
 *backups
