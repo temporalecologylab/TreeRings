@@ -9,7 +9,7 @@ plt.rcParams.update({
     "legend.fontsize": 22
 })
 
-df = pd.read_csv("cookie_scanning_times_2.csv")
+df = pd.read_csv("cookie_scanning_times_3.csv")
 
 df["total_time_min"] = (
     df["scanning_time_s"] / 60
@@ -23,10 +23,10 @@ fig, ax = plt.subplots(figsize=(8, 6))
 sc = ax.scatter(
     x = df["sample_area_mm2"],
     y = df["total_time_min"],
-    c = df["percent_overlap"],
+    c = df["percent_overlap_adj"],
     cmap = "viridis",
-    vmin = 30,
-    vmax = 90,
+    vmin = 25,
+    vmax = 80,
     s= 15)
 
 

@@ -17,7 +17,7 @@ plt.rcParams.update({
 # Read data
 # --------------------------
 
-df = pd.read_csv("core_scanning_times_2.csv")
+df = pd.read_csv("core_scanning_times_3.csv")
 
 # df = df[df["sample_length_mm"] > 50] 
 
@@ -37,14 +37,14 @@ df["total_time_min"] = (
 # --------------------------
 
 fig, ax = plt.subplots(figsize=(8, 6))
-
+print(max(df["percent_overlap_adj"]))
 sc = ax.scatter(
     x = df["sample_length_dpi_conversion_mm"],
     y = df["total_time_min"],
-    c=df["percent_overlap"],
+    c=df["percent_overlap_adj"],
     cmap = "viridis",
-    vmin = 30,
-    vmax = 90,
+    vmin = 25,
+    vmax = 80,
     s= 15)
 
 ax.set_xlabel("Sample Length (mm)")
