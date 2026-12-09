@@ -58,7 +58,7 @@ We thank the editor for noticing this discrepancy in Figure S1. We have removed 
 
 \emph{The step size is computed from the field-of-view entries in the GUI (5.0 x 3.0 mm by default), whereas the frame covers about 4.6 x 2.6 mm. The real overlap is therefore lower than the percentage entered. Is the 33 to 50\% reported in the paper nominal or measured?} \\
 
-We appreciate the clarifying question regarding image overlap. The field-of-view entry defaults to 5.0 x 3.0 mm because our measurements used a millimetric ruler with relatively wide graduation marks in the preview frame while the zoom ring was configured at 2.5x. The reported overlap in the paper was nominal, based off of these assumptions. We have updated the code to default the GUI to 4.6 x 2.6 mm to remain consistent with pixel to distance conversion from DPI. We have now changed the percent overlap reported in our figure based on these updates, and have included the percentage overlap as a color on the scatterplot to better visualize the data. Our updated results include a wider range of overlap across all scans due to some operators using higher overlap for core samples. \\
+We appreciate the clarifying question regarding image overlap. The field-of-view entry defaults to 5.0 x 3.0 mm because our measurements used a millimetric ruler with relatively wide graduation marks in the preview frame while the zoom ring was configured at 2.5x. The reported overlap in the paper was nominal, based off of these assumptions. We have updated the code to default the GUI to 4.6 x 2.6 mm to remain consistent with pixel to distance conversion from DPI. We have now changed the percent overlap reported in Figure \ref{fig:digitization_time} based on these updates, and have included the percentage overlap as a color on the scatterplot to better visualize the data. Our updated results include a wider range of overlap across all scans due to some operators using higher overlap for core samples. \\
 
 \emph{The core CSV contains lengths up to 19,800 mm and the script keeps only 50 to 300 mm; what is the column holding as information and why is the csv filtered?} \\
 
@@ -68,11 +68,11 @@ Figure \ref{fig:digitization_time} now has updated scatter plots to show the ful
 
 \emph{To help us reproduce the results and future users, it would also be good to include a small set of raw frames with the expected stitched output, so that the stitching step can be run without the hardware.} \\
 
-We have added a new stiching example to the code, along with a README on how to run the example on Windows. The README provides guidelines to install Python 3.15.2, create a virtual environment, install the dependencies, and stitch 9 images in a 3 x 3 grid. The images are located in ./code/no\_hardware\_stitching\_example and the instructions are provided in ./code/no\_hardware\_stitching\_example/README.md. \\
+We have added a new stiching example to the code, along with a README on how to run the example on Windows. The README provides guidelines to install Python 3.15.2, create a virtual environment, install the dependencies, and stitch 4 images in a 2 x 2 grid. The images are located in ./code/no\_hardware\_stitching\_example and the instructions are provided in ./code/no\_hardware\_stitching\_example/README.md. \\
 
 \emph{In addition, I could not find a power supply for the motion controller in Table S1 or the README. If it is really missing, please add it as well as the wiring detail requested by the Associate Editor.} \\
 
-We apologize for not including the power supply in the previous submission. We have added the two power supplies to Table S1 and the README. We have added the wiring detail in the code submission under ./docs/kicad/tim\_wiring.pdf. Because the diagram requires a full page, in landscape orientation, we have referred to the diagram in the manuscript as being supplied as an attachment in \lr{wiring_schematic}. \\
+We apologize for not including the power supply in the previous submission. We have added the two power supplies to Table S1 and the README. We have added the wiring detail in the file submission under ./tim\_wiring.pdf. Because the diagram requires a full page, in landscape orientation, we have referred to the diagram in the manuscript as being supplied as an attachment in \lr{wiring_schematic}. \\
 
 \emph{Table S2 lists Quercus alba as core only, whereas Table S4 includes a Quercus alba “cookie”.} \\
 
@@ -80,7 +80,7 @@ We have updated Table S4 to clarify \emph{Quercus alba} has been scanned as both
 
 \emph{Please state what the cost figure covers, since the calibration slide is included and the sanding and inspection equipment is not.  Many thanks for your submission to our journal.} \\
 
-We have added that the cost figure does not include these items on \lr{cost_coverage}. \\
+We have added that the cost figure does not include these items between \lr{cost_coverage_1} and \lr{cost_coverage_2}. \\
 
 % Associate editor comments start
 {\bf Associate Editor -- comments:} \\
